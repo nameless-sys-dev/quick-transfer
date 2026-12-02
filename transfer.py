@@ -3,8 +3,8 @@ import modal
 app = modal.App("quick-transfer")
 
 image = (
-    modal.Image.from_registry("ubuntu:24.04", add_python="3.12")
-    .pip_install(
+    modal.Image.debian_slim(python_version="3.12")
+    .uv_pip_install(
         "fastapi>=0.115.6",
         "anyio>=4.4",
         "argon2-cffi>=23.1",
